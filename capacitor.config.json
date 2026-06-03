@@ -1,0 +1,15 @@
+{
+  "appId": "com.sdnnet.aprstx",
+  "appName": "APRS TX",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "cordova": {
+    "preferences": {
+      "KeepRunning": "true"
+    }
+  },
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>APRS TX</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="glass-header">
+      <h1>APRS TX Client</h1>
+      <div id="status-indicator" class="status-offline">Offline</div>
+    </header>
+
+    <main>
+      <!-- Settings Card -->
+      <section class="card glass-card">
+        <h2>Ayarlar</h2>
+        <div class="form-group">
+          <label for="serverUrl">Sunucu URL:</label>
+          <input type="url" id="serverUrl" placeholder="https://aprsrx.sdnnet.com.tr">
+        </div>
+        <div class="form-group">
+          <label for="callsign">Çağrı İşareti:</label>
+          <input type="text" id="callsign" placeholder="Örn: TA7KES-9">
+        </div>
+        <div class="form-group">
+          <label for="interval">Gönderim Sıklığı (sn):</label>
+          <input type="number" id="interval" value="15" min="5">
+        </div>
+        <button id="btnToggleTx" class="btn btn-primary">TX Başlat</button>
+      </section>
+
+      <!-- Location Stats Card -->
+      <section class="card glass-card">
+        <h2>Konum Durumu</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Enlem</span>
+            <span class="stat-value" id="valLat">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Boylam</span>
+            <span class="stat-value" id="valLon">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Hız (m/s)</span>
+            <span class="stat-value" id="valSpeed">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Son Güncelleme</span>
+            <span class="stat-value" id="valTime">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Messaging Card -->
+      <section class="card glass-card chat-card">
+        <h2>Mesajlar</h2>
+        <div class="chat-window" id="chatWindow">
+          <!-- Messages will appear here -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="msgTarget" placeholder="Hedef (Örn: TA7BSS)">
+          <div class="chat-input-row">
+            <input type="text" id="msgText" placeholder="Mesajınız...">
+            <button id="btnSendMsg" class="btn btn-accent">Gönder</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
